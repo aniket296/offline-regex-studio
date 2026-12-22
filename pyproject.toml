@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offline-regex-studio"
+version = "1.0.0"
+description = "100% offline Windows desktop workbench for regular expression authoring, ReDoS analysis, railroad visualization, unit testing, and multi-language code generation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Offline Regex Studio Contributors" }
+]
+dependencies = [
+    "regex>=2024.5.15",
+    "Pillow>=10.0.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+offline-regex-studio = "src.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
